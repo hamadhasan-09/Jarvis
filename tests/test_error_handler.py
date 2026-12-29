@@ -6,7 +6,7 @@ from core.error_handler import ErrorHandler
 
 class ErrorHandlerTests(unittest.TestCase):
     def setUp(self):
-        with patch("pathlib.Path.mkdir"):
+        with patch("core.error_handler.logging.FileHandler"):
             self.handler = ErrorHandler()
         self.handler.recent_errors = [
             {"time": "2026-12-01T10:00:00", "func": "first", "error": "one"},
