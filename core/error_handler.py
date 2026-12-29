@@ -63,6 +63,16 @@ class ErrorHandler:
         }
         return messages.get(name, f"Notice: {str(error)[:100]}")
 
+    def get_recent_errors(self, limit=5):
+        """Return the newest in-memory errors without exposing the internal list."""
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+            raise ValueError("limit must be a positive integer")
+        return [dict(error) for error in self.recent_errors[-limit:]]
+
+    def clear_errors(self):
+        """Clear the in-memory error history; the log file is kept intact."""
+        self.recent_errors.clear()
+
     def get_report(self):
         if not self.recent_errors:
             return "✅ No errors!"
